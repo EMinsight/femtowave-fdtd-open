@@ -357,20 +357,22 @@ The metric is the mean over the wavelengths of 100·|C_FDTD − C_Mie| / C_Mie f
 
 | Material | Cell (nm) | EXT | SCA | ABS |
 |---|---|---|---|---|
+| Ag | 2 | 8.44 % | 7.94 % | 64.95 % |
 | Ag | 1 | 4.42 % | 4.10 % | 38.59 % |
 | Ag | 0.5 | 2.21 % | 2.12 % | 19.71 % |
+| Au | 2 | 5.42 % | 3.51 % | 7.02 % |
 | Au | 1 | 2.95 % | 1.90 % | 3.85 % |
 | Au | 0.5 | 1.49 % | 0.99 % | 1.89 % |
+| Drude | 2 | 7.67 % | 6.42 % | 30.02 % |
 | Drude | 1 | 4.21 % | 3.36 % | 17.09 % |
 | Drude | 0.5 | 2.10 % | 1.77 % | 8.35 % |
 
 Source: Tesla V100 runs (scheduler jobs 12121989, 12121992, 12121995 at 1 nm; 12121983, 12121986, 12105575 at
-0.5 nm), staircase arms of a research build (0f78302d) whose staircase path was not compared byte for byte with
-`main`. Halving the cell halves every entry (the 1 nm / 0.5 nm ratios of the table entries are 1.90–2.05), the
-first-order behaviour expected of a staircased curved surface. The silver absorption error is concentrated near the plasmon resonance, where the
+0.5 nm; 12190511 at 2 nm), staircase arms of a research build (0f78302d) whose staircase path was not compared byte
+for byte with `main`. The 2 nm runs used the same solver flags with `--grid-n 100 --dx-nm 2 --nmax 149897`. Halving the cell roughly halves every entry (the 2 nm / 1 nm ratios of the table entries are 1.68–1.94 and the
+1 nm / 0.5 nm ratios 1.90–2.05), the first-order behaviour expected of a staircased curved surface. The silver absorption error is concentrated near the plasmon resonance, where the
 resonance shift meets a small absorption: at 0.5 nm it averages 30.9 % over 300–400 nm and 80.3 % over 400–500 nm,
-but 2.5 % over 500–700 nm and 1.2 % over 700–900 nm. At 2 nm only the registered peak-normalised metrics of these
-runs were kept, not the spectra, so this table has no 2 nm row. For comparison, a lossless dielectric sphere
+but 2.5 % over 500–700 nm and 1.2 % over 700–900 nm. For comparison, a lossless dielectric sphere
 (relative permittivity 2.25, radius 40 nm) on the same staircase gave a peak-normalised maximum extinction error of
 2.27e-3 at 2 nm and 2.00e-4 at 1 nm (CHANGELOG, SP1); dielectric interfaces are far less sensitive to the staircase
 than plasmonic ones.
