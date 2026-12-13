@@ -68,6 +68,7 @@
         <tr><th scope="row">CCPR 材料（pole-residue，最多 8 個極點）</th><td class="c-y"><span class="mark m-y" aria-hidden="true">✓</span></td><td class="c-y"><span class="mark m-y" aria-hidden="true">✓</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td></tr>
         <tr class="grp"><th colspan="5" scope="rowgroup">幾何</th></tr>
         <tr><th scope="row">結構檔 (JSON)</th><td class="c-y"><span class="mark m-y" aria-hidden="true">✓</span><span class="cell-note">球、方塊、圓柱、多邊形、層</span></td><td class="c-y"><span class="mark m-y" aria-hidden="true">✓</span><span class="cell-note">同左，另有玻璃基板</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">層與球（參數）</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">單一直條</span></td></tr>
+        <tr><th scope="row">曲面</th><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">Staircase；金屬：0.5 nm 時 EXT 平均誤差 1.5–2.2 %（40 nm 銀、金球）</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">Staircase</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">Staircase</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">Staircase</span></td></tr>
         <tr class="grp"><th colspan="5" scope="rowgroup">網格與執行控制</th></tr>
         <tr><th scope="row">生產前檢查</th><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">結構檢查與預覽</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">結構檢查與預覽</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td></tr>
         <tr><th scope="row">漸變網格</th><td class="c-y"><span class="mark m-y" aria-hidden="true">✓</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">沿 z</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td></tr>
@@ -78,7 +79,6 @@
         <tr><th scope="row">單機多 GPU</th><td class="c-y"><span class="mark m-y" aria-hidden="true">✓</span></td><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">玻璃基板配置除外</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td></tr>
         <tr><th scope="row">時間分塊</th><td><span class="st st-v1">v1</span></td><td><span class="st st-v1">v1</span></td><td><span class="st st-v1">之後</span></td><td><span class="st st-v1">之後</span></td></tr>
         <tr class="grp"><th colspan="5" scope="rowgroup">設計與下一步</th></tr>
-        <tr><th scope="row">共形 FDTD（曲面金屬）</th><td><span class="st st-v1">v1</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td></tr>
         <tr><th scope="row">逆向設計（adjoint）</th><td class="c-p"><span class="mark m-p" aria-hidden="true"></span><span class="cell-note">現在：單一介電係數；v2：幾何與色散設計</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td><td class="c-n"><span class="mark m-n" aria-hidden="true">—</span></td></tr>
       </tbody>
     </table></div>
@@ -108,7 +108,7 @@
     <h2 id="roadmap-title">發展藍圖</h2>
     <ol class="timeline">
       <li class="now"><span class="tl-ver">v0</span><span class="tl-when">目前</span><p>主要功能為 open space 散射；週期、斜入射、波導 scene 為預覽版。</p></li>
-      <li><span class="tl-ver">v1</span><span class="tl-when">預計 2027 年 1 月</span><p>上述 scene 正式版，加上 temporal blocking，以及針對曲面金屬（例如銀、金粒子）的 conformal FDTD。</p></li>
+      <li><span class="tl-ver">v1</span><span class="tl-when">預計 2027 年 1 月</span><p>上述 scene 正式版，加上 temporal blocking，以及曲面金屬粒子在 staircase 網格上的實測誤差表。</p></li>
       <li><span class="tl-ver">v2</span><span class="tl-when">規劃中</span><p>inverse design──以梯度（adjoint）反向設計幾何形狀，以及 inverse dispersion design：依目標光學響應反向設計材料的色散。</p></li>
       <li><span class="tl-ver">v3</span><span class="tl-when">探索中</span><p>discontinuous Galerkin time-domain（DGTD）求解器，可直接輸入貼合形狀的網格（mesh）。</p></li>
     </ol>

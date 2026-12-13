@@ -349,6 +349,36 @@ limits high-index dielectric spheres: a silicon sphere (relative permittivity 11
 0.4171 % (extinction) and 0.4085 % (scattering). Both comparisons are in
 `examples/registered/01_mie_sphere/README.md`.
 
+**Measured staircase accuracy for curved metal particles (2026-12-13).** Spheres of radius 40 nm in vacuum, built-in
+Drude metal and the pole-residue fits `materials/Ag_JC1972_4P.json` and `materials/Au_JC1972_4P_r2.json`, uniform
+cubic cells, fp64, Courant 0.5, 24 nm absorbing layer, 500 fs with no automatic shutoff, 501 wavelengths from
+300 to 900 nm, compared with Mie theory of the same material model.
+The metric is the mean over the wavelengths of 100·|C_FDTD − C_Mie| / C_Mie for each channel.
+
+| Material | Cell (nm) | EXT | SCA | ABS |
+|---|---|---|---|---|
+| Ag | 1 | 4.42 % | 4.10 % | 38.59 % |
+| Ag | 0.5 | 2.21 % | 2.12 % | 19.71 % |
+| Au | 1 | 2.95 % | 1.90 % | 3.85 % |
+| Au | 0.5 | 1.49 % | 0.99 % | 1.89 % |
+| Drude | 1 | 4.21 % | 3.36 % | 17.09 % |
+| Drude | 0.5 | 2.10 % | 1.77 % | 8.35 % |
+
+Source: Tesla V100 runs (scheduler jobs 12121989, 12121992, 12121995 at 1 nm; 12121983, 12121986, 12105575 at
+0.5 nm), staircase arms of a research build (0f78302d) whose staircase path was not compared byte for byte with
+`main`. Halving the cell halves every entry (the 1 nm / 0.5 nm ratios of the table entries are 1.90–2.05), the
+first-order behaviour expected of a staircased curved surface. The silver absorption error is concentrated near the plasmon resonance, where the
+resonance shift meets a small absorption: at 0.5 nm it averages 30.9 % over 300–400 nm and 80.3 % over 400–500 nm,
+but 2.5 % over 500–700 nm and 1.2 % over 700–900 nm. At 2 nm only the registered peak-normalised metrics of these
+runs were kept, not the spectra, so this table has no 2 nm row. For comparison, a lossless dielectric sphere
+(relative permittivity 2.25, radius 40 nm) on the same staircase gave a peak-normalised maximum extinction error of
+2.27e-3 at 2 nm and 2.00e-4 at 1 nm (CHANGELOG, SP1); dielectric interfaces are far less sensitive to the staircase
+than plasmonic ones.
+
+Curved metal surfaces stay staircased in this solver. Smoothing a cell that mixes a metal with vacuum adds
+resonances of its own, so no metal smoothing is offered; use the table above to choose the cell size for the accuracy
+you need.
+
 ## 14. The absorbing boundary is 12 cells, and that is a count, not a distance
 
 The absorbing layer is **12 cells** on all six faces, and the TF/SF box (15) and flux box
